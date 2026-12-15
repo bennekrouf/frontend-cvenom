@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { FiUser, FiLogOut, FiChevronDown, FiTrash2, FiAlertTriangle, FiRepeat } from 'react-icons/fi';
 import Image from 'next/image';
 import { signInWithGoogle, signOutUser } from '@/lib/firebase';
+import { trackSignup } from '@/lib/meta-pixel';
 import { deleteAccount } from '@/lib/api';
 import { getBalance } from '@/lib/paymentService';
 import { useAuth } from '@/contexts/AuthContext';
@@ -183,6 +184,10 @@ const LoginButton: React.FC = () => {
     if (result.error) {
       setError(result.error.message);
       console.error('Sign-in failed:', result.error);
+    } else if (result.isNewUser) {
+      // A genuinely new account, not a returning user signing in again.
+      // Carries no parameters — not who, not how.
+      trackSignup();
     }
     setIsSigningIn(false);
   };

@@ -481,5 +481,12 @@
     "titlePlanOnly": "Votre abonnement",
     "subtitlePlanOnly": "Dans CVenom, les crédits viennent de votre abonnement mayorana et se renouvellent chaque mois.",
     "planOnlyNote": "Les crédits se renouvellent chaque mois ; ceux non utilisés expirent au renouvellement."
+  },
+  "consent": {
+    "title": "Cookies et publicité",
+    "body": "Nous souhaitons charger le pixel publicitaire de Meta, afin de savoir quelles publicités fonctionnent réellement. Rien n'est chargé sans votre accord, et ni votre CV, ni votre nom, ni votre adresse e-mail ne lui sont transmis.",
+    "privacyLink": "Lire notre politique de confidentialité",
+    "accept": "Accepter",
+    "refuse": "Refuser"
   }
 }
