@@ -9,6 +9,7 @@ import { useTheme } from 'next-themes';
 import { useTranslations, useLocale } from 'next-intl';
 import LoginButton from '@/components/auth/LoginButton';
 import CreditsButton from '@/components/payment/CreditsButton';
+import McpButton from '@/components/mcp/McpButton';
 import { useAuth } from '@/contexts/AuthContext';
 import { bdGetMe } from '@/lib/api';
 
@@ -139,6 +140,9 @@ const Navbar: React.FC = () => {
               )}
             </button>
 
+            {/* MCP setup */}
+            <McpButton />
+
             {/* Credits Button */}
             <CreditsButton />
 
@@ -149,6 +153,9 @@ const Navbar: React.FC = () => {
 
         {/* Mobile Navigation Toggle */}
         <div className="flex md:hidden items-center space-x-2">
+          {/* Mobile MCP setup */}
+          <McpButton />
+
           {/* Mobile Credits Button */}
           <CreditsButton />
 

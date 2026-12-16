@@ -452,5 +452,21 @@
     "privacyLink": "Datenschutzerklärung lesen",
     "accept": "Akzeptieren",
     "refuse": "Ablehnen"
+  },
+  "mcp": {
+    "buttonLabel": "MCP",
+    "buttonAriaLabel": "cVenom mit Claude verbinden (MCP)",
+    "title": "cVenom mit Claude verbinden",
+    "intro": "Verwalten Sie Ihre Lebensläufe in einer Claude.ai-Unterhaltung: Profile auflisten, einen Lebenslauf auf eine Stelle zuschneiden, PDFs erzeugen.",
+    "step1": "Öffnen Sie in Claude.ai Anpassen → Konnektoren → Benutzerdefinierten Konnektor hinzufügen.",
+    "step2": "Fügen Sie unten die Server-URL und die OAuth-Client-ID ein.",
+    "step3": "Wählen Sie als Authentifizierung „Jetzt anmelden“, dann „Eigenen OAuth-Client verwenden“, fügen Sie die Client-ID ein und lassen Sie das Secret leer.",
+    "step4": "Klicken Sie auf Verbinden und melden Sie sich mit demselben Google-Konto an wie bei cVenom.",
+    "urlLabel": "MCP-Server-URL",
+    "clientIdLabel": "OAuth-Client-ID",
+    "copy": "Kopieren",
+    "close": "Schließen",
+    "warning": "Lassen Sie die Client-ID nicht weg und wählen Sie keine automatische Registrierung: Sonst meldet Claude Sie an einem allgemeinen Arbeitsbereich an und Ihre Profile erscheinen nicht.",
+    "examples": "Probieren Sie dann: „Liste meine cvenom-Profile“."
   }
 }

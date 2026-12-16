@@ -502,5 +502,21 @@
     "privacyLink": "Read our privacy policy",
     "accept": "Accept",
     "refuse": "Refuse"
+  },
+  "mcp": {
+    "buttonLabel": "MCP",
+    "buttonAriaLabel": "Connect cVenom to Claude (MCP)",
+    "title": "Connect cVenom to Claude",
+    "intro": "Manage your CVs from a Claude.ai conversation: list profiles, tailor a CV to a job, generate PDFs.",
+    "step1": "In Claude.ai, open Customize → Connectors → Add custom connector.",
+    "step2": "Paste the server URL and the OAuth Client ID below.",
+    "step3": "Set Authentication to \"Sign in now\", pick \"Use your own OAuth client\", paste the Client ID and leave the secret empty.",
+    "step4": "Click Connect and sign in with the same Google account you use on cVenom.",
+    "urlLabel": "MCP server URL",
+    "clientIdLabel": "OAuth Client ID",
+    "copy": "Copy",
+    "close": "Close",
+    "warning": "Don't skip the Client ID and don't choose automatic registration: otherwise Claude signs you in to a generic workspace and your profiles won't appear.",
+    "examples": "Then try: \"List my cvenom profiles\"."
   }
 }
