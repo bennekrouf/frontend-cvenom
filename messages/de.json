@@ -446,6 +446,15 @@
     "subtitlePlanOnly": "Credits in CVenom kommen aus Ihrem mayorana-Abo und werden jeden Monat erneuert.",
     "planOnlyNote": "Credits werden jeden Monat erneuert; ungenutzte verfallen bei der Erneuerung."
   },
+  "consent": {
+    "title": "Cookies und Werbung",
+    "body": "Wir möchten das Werbe-Pixel von Meta laden, um zu erkennen, welche unserer Anzeigen tatsächlich wirken. Ohne Ihre Zustimmung wird nichts geladen, und Ihr Lebenslauf, Ihr Name und Ihre E-Mail-Adresse werden nie übermittelt.",
+    "privacyLink": "Datenschutzerklärung lesen",
+    "accept": "Akzeptieren",
+    "refuse": "Ablehnen",
+    "settings": "Cookie-Einstellungen",
+    "privacyLinkEn": "Datenschutzerklärung lesen (auf Englisch)"
+  },
   "mcp": {
     "buttonLabel": "MCP",
     "buttonAriaLabel": "cVenom mit Claude verbinden (MCP)",

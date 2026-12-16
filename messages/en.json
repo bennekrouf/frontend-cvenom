@@ -496,6 +496,14 @@
     "subtitlePlanOnly": "Credits in CVenom come from your mayorana plan and renew every month.",
     "planOnlyNote": "Credits renew every month; unused ones lapse at renewal."
   },
+  "consent": {
+    "title": "Cookies and advertising",
+    "body": "We would like to load the Meta advertising pixel, so we can tell which of our ads actually work. Nothing is loaded unless you agree, and it is never sent your CV, your name or your email address.",
+    "privacyLink": "Read our privacy policy",
+    "accept": "Accept",
+    "refuse": "Refuse",
+    "settings": "Cookie settings"
+  },
   "mcp": {
     "buttonLabel": "MCP",
     "buttonAriaLabel": "Connect cVenom to Claude (MCP)",

@@ -4,10 +4,12 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  getAdditionalUserInfo,
   signOut,
   onAuthStateChanged,
   User
 } from 'firebase/auth';
+import { trackSignup } from './meta-pixel';
 import { getFirestore } from 'firebase/firestore';
 import { getFirebaseConfig } from './config';
 
@@ -37,14 +39,26 @@ export interface AuthError {
 export interface AuthResult {
   user: User | null;
   error: AuthError | null;
+  /**
+   * True only the first time an account signs in — Firebase tells us this
+   * from the credential, and only at the sign-in call site. Someone signing
+   * in again on a new device is not a new registration, so this is the only
+   * honest signal for a signup conversion.
+   */
+  isNewUser: boolean;
 }
 
 export const signInWithGoogle = async (): Promise<AuthResult> => {
   try {
     const result = await signInWithPopup(auth, googleProvider);
+    const isNewUser = getAdditionalUserInfo(result)?.isNewUser ?? false;
+    // Counted here, not in each button: every sign-in in the app comes
+    // through this function, and a new account must be counted once.
+    if (isNewUser) trackSignup();
     return {
       user: result.user,
-      error: null
+      error: null,
+      isNewUser
     };
   } catch (error) {
     const firebaseError = error as { code?: string; message?: string };
@@ -54,7 +68,8 @@ export const signInWithGoogle = async (): Promise<AuthResult> => {
       error: {
         code: firebaseError.code || 'unknown',
         message: firebaseError.message || 'Authentication failed'
-      }
+      },
+      isNewUser: false
     };
   }
 };

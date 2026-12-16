@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import "../globals.css";
 import { ThemeProvider } from "../providers";
 import { Toaster } from "sonner";
+import { Suspense } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { locales } from '../../../i18n';
 import { notFound } from 'next/navigation';
+import ConsentBanner from '@/components/ConsentBanner';
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -66,6 +68,13 @@ export default async function LocaleLayout({
     <NextIntlClientProvider locale={locale} messages={messages}>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
         {children}
+        {/* Renders nothing unless an advertising pixel is configured
+            (NEXT_PUBLIC_META_PIXEL_ID) and the visitor has not yet answered.
+            Suspense because it reads the query string, which it needs to
+            decide whether a page view may be sent at all. */}
+        <Suspense fallback={null}>
+          <ConsentBanner />
+        </Suspense>
         <Toaster position="top-right" richColors closeButton duration={4000} />
       </ThemeProvider>
     </NextIntlClientProvider>

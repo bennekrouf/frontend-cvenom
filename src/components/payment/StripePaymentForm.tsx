@@ -34,6 +34,7 @@ import {
   FiClock,
 } from 'react-icons/fi';
 import { createPaymentIntent, confirmPayment, getTransactions, CreditTransaction } from '@/lib/paymentService';
+import { trackPurchase } from '@/lib/meta-pixel';
 import Link from 'next/link';
 import { useLocale, useTranslations } from 'next-intl';
 import {
@@ -210,6 +211,13 @@ const PaymentFormContent: React.FC<PaymentFormContentProps> = ({
 
       // 2. Notify cvenom backend → verify + top-up credits
       const result = await confirmPayment(paymentIntent.id, waiverAcceptedAt);
+
+      // Only now — the backend has verified the intent and credited the
+      // account. Firing on the button press would book declined cards as
+      // revenue. Amount and currency only: no intent id, no credit balance,
+      // nothing about who paid.
+      trackPurchase(amount, currency.code);
+
       onSuccess(result.credits_added, result.new_balance);
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'An error occurred';
