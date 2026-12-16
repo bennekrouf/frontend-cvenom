@@ -501,7 +501,8 @@
     "body": "We would like to load the Meta advertising pixel, so we can tell which of our ads actually work. Nothing is loaded unless you agree, and it is never sent your CV, your name or your email address.",
     "privacyLink": "Read our privacy policy",
     "accept": "Accept",
-    "refuse": "Refuse"
+    "refuse": "Refuse",
+    "settings": "Cookie settings"
   },
   "mcp": {
     "buttonLabel": "MCP",

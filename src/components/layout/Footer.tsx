@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
+import ConsentSettings from '@/components/ConsentSettings';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -87,6 +88,9 @@ const Footer: React.FC = () => {
                 >
                   Terms of Service
                 </a>
+              </li>
+              <li>
+                <ConsentSettings className="text-sm text-muted-foreground hover:text-primary transition-colors" />
               </li>
             </ul>
           </div>

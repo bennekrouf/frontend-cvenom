@@ -44,13 +44,15 @@ export default function ConsentBanner() {
     if (answer === 'granted') loadPixel();
   }, [answer]);
 
-  // App-router navigations do not reload the document, so each one needs its
-  // own PageView. A no-op until the pixel is running, and withheld entirely
+  // One PageView per page seen, and nowhere else (`load` sends none): on a
+  // page load by someone who agreed before, on the click that agrees now
+  // (`answer` is a dependency), and on every app-router navigation, which
+  // does not reload the document. A no-op until the pixel is running, and withheld entirely
   // on a URL carrying anything of the user's — which is why the query string
   // is a dependency and not just the path.
   useEffect(() => {
     pageView();
-  }, [pathname, searchParams]);
+  }, [pathname, searchParams, answer]);
 
   const accept = useCallback(() => setConsent('granted'), []);
   const refuse = useCallback(() => setConsent('denied'), []);
@@ -60,8 +62,10 @@ export default function ConsentBanner() {
   // real `null` — read, and no answer stored — gets the bar.
   if (answer !== null) return null;
 
-  // The policy lives on the marketing site; it only exists in en and fr.
+  // The policy lives on the marketing site; it only exists in en and fr, so
+  // German readers get the English one, and the link says so.
   const privacyHref = `https://cvenom.com/${locale === 'fr' ? 'fr' : 'en'}/privacy`;
+  const privacyLabel = locale === 'de' ? t('privacyLinkEn') : t('privacyLink');
 
   return (
     <div
@@ -78,7 +82,7 @@ export default function ConsentBanner() {
             rel="noopener noreferrer"
             className="text-primary hover:underline"
           >
-            {t('privacyLink')}
+            {privacyLabel}
           </a>
         </p>
         <div className="flex flex-shrink-0 gap-2">

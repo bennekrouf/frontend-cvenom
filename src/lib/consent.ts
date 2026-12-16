@@ -79,6 +79,18 @@ export function clearConsent(): void {
   notify(null);
 }
 
+/**
+ * Let the visitor change their answer: forget it so the banner asks again.
+ * After a "granted" the pixel is already running in this page and only a
+ * reload removes it, so the page is reloaded; the banner then shows.
+ */
+export function reopenConsent(): void {
+  if (typeof window === 'undefined') return;
+  const wasGranted = getConsent() === 'granted';
+  clearConsent();
+  if (wasGranted) window.location.reload();
+}
+
 // ── Store, for useSyncExternalStore ───────────────────────────────────────
 //
 // An external store is exactly what this is: the answer lives in

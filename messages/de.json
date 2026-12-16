@@ -451,7 +451,9 @@
     "body": "Wir möchten das Werbe-Pixel von Meta laden, um zu erkennen, welche unserer Anzeigen tatsächlich wirken. Ohne Ihre Zustimmung wird nichts geladen, und Ihr Lebenslauf, Ihr Name und Ihre E-Mail-Adresse werden nie übermittelt.",
     "privacyLink": "Datenschutzerklärung lesen",
     "accept": "Akzeptieren",
-    "refuse": "Ablehnen"
+    "refuse": "Ablehnen",
+    "settings": "Cookie-Einstellungen",
+    "privacyLinkEn": "Datenschutzerklärung lesen (auf Englisch)"
   },
   "mcp": {
     "buttonLabel": "MCP",

@@ -97,13 +97,12 @@ function ready(): boolean {
 }
 
 /**
- * Inject the pixel and send the first PageView.
+ * Inject the pixel. Sends nothing itself: the first PageView is `pageView()`.
  *
  * Safe to call repeatedly: the second call does nothing. Does nothing at all
  * without consent or without a configured id, so callers do not have to
  * check. The script is injected even on a blocked URL — it sends nothing by
- * itself, only what we ask it to — but the opening PageView is withheld
- * there, same as any other event.
+ * itself, only what we ask it to.
  */
 export function load(): void {
   if (typeof window === 'undefined') return;
@@ -144,7 +143,8 @@ export function load(): void {
   // Events Manager, not of this snippet: keep it off there too.)
   window.fbq('set', 'autoConfig', false, id);
   window.fbq('init', id);
-  if (sendable()) window.fbq('track', 'PageView');
+  // No PageView here: the banner sends it through `pageView()` right after,
+  // so a returning visitor, an acceptance and a navigation each count once.
 }
 
 /**

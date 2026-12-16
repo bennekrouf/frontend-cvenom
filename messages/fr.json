@@ -487,7 +487,8 @@
     "body": "Nous souhaitons charger le pixel publicitaire de Meta, afin de savoir quelles publicités fonctionnent réellement. Rien n'est chargé sans votre accord, et ni votre CV, ni votre nom, ni votre adresse e-mail ne lui sont transmis.",
     "privacyLink": "Lire notre politique de confidentialité",
     "accept": "Accepter",
-    "refuse": "Refuser"
+    "refuse": "Refuser",
+    "settings": "Paramètres des cookies"
   },
   "mcp": {
     "buttonLabel": "MCP",
