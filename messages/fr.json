@@ -481,5 +481,21 @@
     "titlePlanOnly": "Votre abonnement",
     "subtitlePlanOnly": "Dans CVenom, les crédits viennent de votre abonnement mayorana et se renouvellent chaque mois.",
     "planOnlyNote": "Les crédits se renouvellent chaque mois ; ceux non utilisés expirent au renouvellement."
+  },
+  "mcp": {
+    "buttonLabel": "MCP",
+    "buttonAriaLabel": "Connecter cVenom à Claude (MCP)",
+    "title": "Connecter cVenom à Claude",
+    "intro": "Gérez vos CV depuis une conversation Claude.ai : lister vos profils, adapter un CV à une offre, générer des PDF.",
+    "step1": "Dans Claude.ai, ouvrez Personnaliser → Connecteurs → Ajouter un connecteur personnalisé.",
+    "step2": "Collez l'URL du serveur et l'identifiant client OAuth ci-dessous.",
+    "step3": "Choisissez l'authentification « Se connecter maintenant », puis « Utiliser votre propre client OAuth », collez l'identifiant client et laissez le secret vide.",
+    "step4": "Cliquez sur Connecter et identifiez-vous avec le même compte Google que sur cVenom.",
+    "urlLabel": "URL du serveur MCP",
+    "clientIdLabel": "Identifiant client OAuth",
+    "copy": "Copier",
+    "close": "Fermer",
+    "warning": "N'omettez pas l'identifiant client et ne choisissez pas l'enregistrement automatique : sinon Claude vous connecte à un espace générique et vos profils n'apparaissent pas.",
+    "examples": "Essayez ensuite : « Liste mes profils cvenom »."
   }
 }
