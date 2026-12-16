@@ -9,6 +9,7 @@ import {
   onAuthStateChanged,
   User
 } from 'firebase/auth';
+import { trackSignup } from './meta-pixel';
 import { getFirestore } from 'firebase/firestore';
 import { getFirebaseConfig } from './config';
 
@@ -50,10 +51,14 @@ export interface AuthResult {
 export const signInWithGoogle = async (): Promise<AuthResult> => {
   try {
     const result = await signInWithPopup(auth, googleProvider);
+    const isNewUser = getAdditionalUserInfo(result)?.isNewUser ?? false;
+    // Counted here, not in each button: every sign-in in the app comes
+    // through this function, and a new account must be counted once.
+    if (isNewUser) trackSignup();
     return {
       user: result.user,
       error: null,
-      isNewUser: getAdditionalUserInfo(result)?.isNewUser ?? false
+      isNewUser
     };
   } catch (error) {
     const firebaseError = error as { code?: string; message?: string };

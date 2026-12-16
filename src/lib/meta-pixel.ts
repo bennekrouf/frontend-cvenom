@@ -136,6 +136,13 @@ export function load(): void {
 
   // `init` alone sends nothing. The PageView goes through the same guard as
   // everything else.
+  // Meta's script sends events of its own by default: it listens for clicks
+  // and reports the button text, and it reads page metadata. Every one of
+  // them carries the page URL, so `sendable()` cannot gate them — they must
+  // be off before `init`. Only the events this file sends are wanted.
+  // (Automatic advanced matching of form fields is a setting of the pixel in
+  // Events Manager, not of this snippet: keep it off there too.)
+  window.fbq('set', 'autoConfig', false, id);
   window.fbq('init', id);
   if (sendable()) window.fbq('track', 'PageView');
 }
@@ -154,8 +161,9 @@ export function pageView(): void {
  * A completed signup. Standard `CompleteRegistration`, with no parameters —
  * not the method, not the provider, and certainly not who it was.
  *
- * Fired from the sign-in call site on a genuinely new account only, so a
- * returning user signing in again is not counted as a registration.
+ * Fired by `signInWithGoogle` itself on a genuinely new account only, so
+ * every place that offers sign-in counts it once, and a returning user
+ * signing in again is not counted as a registration.
  */
 export function trackSignup(): void {
   if (!ready()) return;
